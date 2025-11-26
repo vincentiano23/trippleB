@@ -1,0 +1,47 @@
+{% extends "fashion/base.html" %}
+{% block title %}Checkout — TripleB{% endblock %}
+
+{% block content %}
+  <h2 class="text-2xl font-bold mb-6">Checkout</h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <form method="post" class="bg-white p-6 rounded shadow">
+      {% csrf_token %}
+      <h3 class="font-semibold mb-4">Shipping details</h3>
+      <div class="space-y-3">
+        <input type="text" name="full_name" placeholder="Full name" class="w-full border px-3 py-2 rounded" required>
+        <input type="text" name="address" placeholder="Address" class="w-full border px-3 py-2 rounded" required>
+        <input type="text" name="city" placeholder="City" class="w-full border px-3 py-2 rounded" required>
+        <input type="text" name="phone" placeholder="Phone" class="w-full border px-3 py-2 rounded" required>
+      </div>
+
+      <h3 class="font-semibold mt-6 mb-3">Payment</h3>
+      <div class="space-y-3">
+        <select name="payment_method" class="w-full border px-3 py-2 rounded">
+          <option value="card">Card (Stripe)</option>
+          <option value="paystack">Paystack</option>
+          <option value="cod">Cash on Delivery</option>
+        </select>
+
+        <button type="submit" class="mt-4 w-full bg-pink-600 text-white py-2 rounded">Place Order</button>
+      </div>
+    </form>
+
+    <div class="bg-white p-6 rounded shadow">
+      <h3 class="font-semibold mb-4">Order Summary</h3>
+      <div class="space-y-3">
+        {% for it in items %}
+          <div class="flex items-center justify-between">
+            <div class="text-sm">{{ it.product.name }} x {{ it.quantity }}</div>
+            <div class="font-semibold">${{ it.total }}</div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="border-t mt-4 pt-4 text-right">
+        <div class="text-gray-600">Subtotal</div>
+        <div class="text-xl font-bold">${{ subtotal|default:"0.00" }}</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

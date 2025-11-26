@@ -1,0 +1,30 @@
+{% extends "fashion/base.html" %}
+{% block title %}{{ product.name }} — TripleB{% endblock %}
+
+{% block content %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div>
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full h-96 object-cover rounded-lg shadow">
+    </div>
+
+    <div>
+      <h2 class="text-2xl font-bold">{{ product.name }}</h2>
+      <p class="text-sm text-gray-500 mt-1">{{ product.category.name }}</p>
+      <div class="mt-4 text-xl font-extrabold">${{ product.price }}</div>
+
+      <div class="mt-6 text-gray-700">
+        <h4 class="font-semibold mb-2">Description</h4>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="mt-6 flex items-center space-x-3">
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+          {% csrf_token %}
+          <button type="submit" class="px-5 py-3 bg-pink-600 text-white rounded shadow">Add to Cart</button>
+        </form>
+
+        <a href="{% url 'cart' %}" class="px-5 py-3 border rounded">View Cart</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}
